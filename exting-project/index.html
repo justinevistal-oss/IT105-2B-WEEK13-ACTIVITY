@@ -1,12 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My first webpage</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Confirmation App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="container">
+    <h2>Confirmation Checker</h2>
+    <button id="btn">Click Me</button>
+    <p id="Results">Awaiting user confirmation...</p>
+  </div>
 
-    <h1>hello, world!</h1>
-    <p>this is my first paragraph on my webpage, it's an exciting start!</p>
+  <script>
+    "use strict";
 
+    const okButton = document.getElementById('btn');
+    const resultParagraph = document.getElementById('Results');
+
+    okButton.addEventListener('click', function () {
+      let userReady = confirm("Are you ready?");
+      console.log(userReady);
+
+      if (userReady) {
+        resultParagraph.textContent = '✅ User confirmation status: Ready';
+        alert('User is Ready!');
+      } else {
+        resultParagraph.textContent = '❌ User confirmation status: Not Ready';
+        alert('User is NOT Ready!');
+      }
+    });
+  </script>
 </body>
 </html>
